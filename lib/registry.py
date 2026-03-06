@@ -98,6 +98,7 @@ class Registry:
             "mmproj": raw.get("mmproj"),
             "tags": raw.get("tags", []),
             "note": raw.get("note"),
+            "system_prompt": raw.get("system_prompt"),
             "enabled": raw.get("enabled", True),
         }
 

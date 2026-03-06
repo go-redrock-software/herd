@@ -13,23 +13,31 @@ Herd gives you a single source of truth for your local model collection — orga
 - **Status** — Dashboard showing which models are downloaded, missing, or disabled
 - **Validate** — Check for missing files, orphaned GGUFs, and registry errors
 
+## Install
+
+```bash
+# Option 1: pip install (creates the `herd` command)
+pip install -e .
+
+# Option 2: use directly
+pip install pyyaml requests
+alias herd='herd'
+```
+
 ## Quick start
 
 ```bash
-# Install dependencies
-pip install pyyaml requests
-
 # Set your models directory
 # Edit models/_defaults.yaml and set base_path to where your GGUFs live
 
 # Add a model interactively
-python3 manage.py add unsloth/Qwen3-4B-Instruct-2507-GGUF
+herd add unsloth/Qwen3-4B-Instruct-2507-GGUF
 
 # Download it
-python3 manage.py download qwen3-4b
+herd download qwen3-4b
 
 # Build llama-swap config and start serving
-python3 manage.py build --output config.yaml
+herd build --output config.yaml
 llama-swap --config config.yaml
 ```
 
@@ -97,24 +105,24 @@ override-model:
 ## Commands
 
 ```bash
-python3 manage.py add [repo]        # Add a model (interactive if no repo given)
-python3 manage.py build             # Generate llama-swap config.yaml
-python3 manage.py status            # Show model status dashboard
-python3 manage.py list              # List models with filters
-python3 manage.py download          # Download models from HuggingFace
-python3 manage.py download --dry-run # Preview download commands
-python3 manage.py enable <model>    # Enable a disabled model
-python3 manage.py disable <model>   # Disable a model
-python3 manage.py validate          # Check registry health
+herd add [repo]        # Add a model (interactive if no repo given)
+herd build             # Generate llama-swap config.yaml
+herd status            # Show model status dashboard
+herd list              # List models with filters
+herd download          # Download models from HuggingFace
+herd download --dry-run # Preview download commands
+herd enable <model>    # Enable a disabled model
+herd disable <model>   # Disable a model
+herd validate          # Check registry health
 ```
 
 ### Filtering
 
 ```bash
-python3 manage.py build --only embedding
-python3 manage.py build --exclude embedding,reranker
-python3 manage.py list --only instruct --tags small
-python3 manage.py status --all  # include disabled models
+herd build --only embedding
+herd build --exclude embedding,reranker
+herd list --only instruct --tags small
+herd status --all  # include disabled models
 ```
 
 ## Model fields

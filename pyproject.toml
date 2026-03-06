@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "herd"
+version = "0.1.0"
+description = "Model registry and lifecycle manager for local GGUF models"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.8"
+dependencies = [
+    "pyyaml",
+    "requests",
+]
+
+[project.scripts]
+herd = "manage:main"

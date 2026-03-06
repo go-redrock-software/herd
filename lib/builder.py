@@ -74,6 +74,12 @@ def build_config(
     lines = [header, "models:"]
     for model in models:
         cmd = build_cmd(model, str(registry.base_path))
+        # Emit system_prompt as a comment for reference
+        if model.get("system_prompt"):
+            prompt_preview = model["system_prompt"].replace("\n", " ").strip()
+            if len(prompt_preview) > 120:
+                prompt_preview = prompt_preview[:117] + "..."
+            lines.append(f"  # system_prompt: {prompt_preview}")
         lines.append(f'  "{model["id"]}":')
         lines.append("    cmd: |")
         for cmd_line in cmd.splitlines():

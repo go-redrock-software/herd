@@ -270,3 +270,53 @@ models:
         assert "--min-p 0.05" in cmd
         assert "--repeat-penalty 1.1" in cmd
         assert "--presence-penalty 1.5" in cmd
+
+
+class TestSystemPromptComment:
+    PROMPT_YAML = """
+base_path: /tmp/models
+defaults:
+  gpu_layers: 99
+  categories:
+    instruct:
+      ctx: 32768
+models:
+  with-prompt:
+    category: instruct
+    path: instruct/test/model.gguf
+    system_prompt: "You are a helpful assistant."
+
+  without-prompt:
+    category: instruct
+    path: instruct/test2/model.gguf
+
+  long-prompt:
+    category: instruct
+    path: instruct/test3/model.gguf
+    system_prompt: "You are a very detailed assistant that always provides comprehensive answers with extensive reasoning and step-by-step explanations for every single question asked by the user no matter how simple."
+"""
+
+    def test_system_prompt_emitted_as_comment(self):
+        reg = make_registry(self.PROMPT_YAML)
+        output = build_config(reg)
+        assert "# system_prompt: You are a helpful assistant." in output
+
+    def test_no_comment_when_no_prompt(self):
+        reg = make_registry(self.PROMPT_YAML)
+        output = build_config(reg)
+        # Find the without-prompt section - should not have a system_prompt comment
+        lines = output.splitlines()
+        for i, line in enumerate(lines):
+            if "without-prompt" in line and not line.strip().startswith("#"):
+                # The line before the model ID should NOT be a system_prompt comment
+                assert "system_prompt" not in lines[i - 1]
+                break
+
+    def test_long_prompt_truncated(self):
+        reg = make_registry(self.PROMPT_YAML)
+        output = build_config(reg)
+        for line in output.splitlines():
+            if "system_prompt" in line and "long-prompt" not in line:
+                if "very detailed" in line:
+                    assert line.rstrip().endswith("...")
+                    assert len(line) <= 140  # "  # system_prompt: " + 120 chars
