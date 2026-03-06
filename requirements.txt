@@ -1,0 +1,5 @@
+chandra-ocr
+vllm
+uvicorn
+textual>=0.50.0
+httpx>=0.27.0

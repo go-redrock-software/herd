@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Generated files
+config.yaml
+models.lock
+
+# Personal/local
+.claude/

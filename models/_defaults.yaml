@@ -1,0 +1,45 @@
+# Herd — Global configuration
+# Edit base_path to point to your GGUF models directory
+
+base_path: /path/to/your/models
+server:
+  port: 8080
+  host: 127.0.0.1
+default_model: null
+defaults:
+  gpu_layers: 99
+  flags:
+  - --cache-type-k q8_0
+  - --cache-type-v q8_0
+  sampling:
+    temperature: 0.7
+    top_p: 0.9
+  categories:
+    ocr:
+      ctx: 131072
+      sampling:
+        temperature: 0.1
+        top_p: null
+    embedding:
+      ctx: 32768
+      flags:
+      - --embedding
+      sampling:
+        temperature: null
+        top_p: null
+    reranker:
+      ctx: 40960
+      flags:
+      - --reranking
+      - --batch-size 8192
+      - --ubatch-size 8192
+      sampling:
+        temperature: null
+        top_p: null
+    reasoning:
+      ctx: 32768
+      sampling:
+        temperature: 0.6
+        top_p: 0.95
+    instruct:
+      ctx: 32768

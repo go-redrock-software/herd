@@ -1,0 +1,16 @@
+# Example embedding models — add your own with: python3 manage.py add
+
+nomic-embed-v1-5-fp16:
+  summary: 'Nomic Embed Text v1.5 is a 137M parameter embedding model by Nomic AI.
+    Supports Matryoshka embeddings (768, 512, 256, 128, 64 dimensions) and up to 8192 tokens.
+    Lightweight and efficient for production RAG deployments.
+
+    https://huggingface.co/nomic-ai/nomic-embed-text-v1.5
+
+    '
+  path: embedding/nomic-embed-v1-5-fp16/nomic-embed-text-v1.5.f16.gguf
+  repo: nomic-ai/nomic-embed-text-v1.5-GGUF
+  file: nomic-embed-text-v1.5.f16.gguf
+  tags:
+  - fp16
+  - tiny

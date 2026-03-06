@@ -1,0 +1,41 @@
+# Example instruct models — add your own with: python3 manage.py add
+
+qwen3-4b:
+  summary: 'Qwen3-4B is a 4B-parameter instruction-tuned model from the Qwen Team (Alibaba).
+    A strong general-purpose model that punches well above its weight class for local deployment.
+    Licensed Apache 2.0.
+
+    https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507
+
+    '
+  path: instruct/qwen3-4b-q8/Qwen3-4B-Instruct-2507-UD-Q8_K_XL.gguf
+  repo: unsloth/Qwen3-4B-Instruct-2507-GGUF
+  file: Qwen3-4B-Instruct-2507-UD-Q8_K_XL.gguf
+  ctx: 262144
+  sampling:
+    top_p: 0.8
+    top_k: 20
+    min_p: 0
+  tags:
+  - q8
+  - small
+  - general
+
+smollm2-1.7b:
+  summary: 'SmolLM2-1.7B-Instruct is a 1.7B-parameter instruction-tuned model from Hugging Face.
+    At ~1 GB quantized (Q4_K_M), it is one of the most capable models that can run on phones
+    and embedded devices. Uses ChatML prompt format. Licensed Apache 2.0.
+
+    https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct
+
+    '
+  path: instruct/smollm2-1.7b-q8/SmolLM2-1.7B-Instruct-Q8_0.gguf
+  repo: bartowski/SmolLM2-1.7B-Instruct-GGUF
+  file: SmolLM2-1.7B-Instruct-Q8_0.gguf
+  ctx: 8192
+  sampling:
+    temperature: 0.2
+  tags:
+  - q8
+  - tiny
+  - general
