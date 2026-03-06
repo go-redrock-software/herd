@@ -39,3 +39,20 @@ smollm2-1.7b:
   - q8
   - tiny
   - general
+
+llama-3-1-8b-q8:
+  summary: 'Llama 3.1 8B Instruct is an 8B-parameter multilingual LLM from Meta. Trained on ~15
+    trillion tokens of public data, then fine-tuned with SFT and RLHF. Supports 8 languages
+    and a 128K context window. One of the most popular open-weight models for local deployment.
+    Licensed under Llama 3.1 Community License.
+
+    https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct
+
+    '
+  path: instruct/llama-3-1-8b-q8/Llama-3.1-8B-Instruct-UD-Q8_K_XL.gguf
+  repo: unsloth/Llama-3.1-8B-Instruct-GGUF
+  file: Llama-3.1-8B-Instruct-UD-Q8_K_XL.gguf
+  tags:
+  - q8
+  - small
+  - multilingual
