@@ -8,7 +8,7 @@ from tests.helpers import make_registry_from_yaml
 
 
 REGISTRY_YAML = """
-base_path: /Volumes/X10/models
+base_path: /tmp/test-models
 
 server:
   port: 8080
@@ -85,7 +85,7 @@ class TestGenerateCommands:
         reg = make_registry()
         cmds = generate_download_commands(reg)
         simple = [c for c in cmds if c["model_id"] == "simple-model"][0]
-        assert "/Volumes/X10/models/instruct/simple" in simple["command"]
+        assert "/tmp/test-models/instruct/simple" in simple["command"]
 
     def test_filter_specific_model(self):
         reg = make_registry()

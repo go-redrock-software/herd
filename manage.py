@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-manage.py — Unified CLI for managing llama-swap model registry.
+Herd — Model registry and lifecycle manager for local GGUF models.
 
 Usage:
-    ./manage.py build          Generate config.yaml for llama-swap
-    ./manage.py status         Show model status dashboard
-    ./manage.py list           List models with filters
-    ./manage.py add            Interactive model addition
-    ./manage.py download       Download models from HuggingFace
-    ./manage.py enable <id>    Enable a model
-    ./manage.py disable <id>   Disable a model
-    ./manage.py validate       Check for problems
-    ./manage.py cleanup        Remove orphaned files from disk
-    ./manage.py monitor        Live TUI dashboard for llama-swap server
+    herd build          Generate config.yaml for llama-swap
+    herd status         Show model status dashboard
+    herd list           List models with filters
+    herd add            Interactive model addition
+    herd download       Download models from HuggingFace
+    herd enable <id>    Enable a model
+    herd disable <id>   Disable a model
+    herd validate       Check for problems
+    herd cleanup        Remove orphaned files from disk
+    herd monitor        Live TUI dashboard for llama-swap server
 """
 
 import argparse
@@ -307,7 +307,7 @@ def cmd_add(args, registry):
         tags=tags,
         mmproj=mmproj_path,
     )
-    print(f"Added '{model_id}' to registry. Run './manage.py build' to regenerate config.")
+    print(f"Added '{model_id}' to registry. Run 'herd build' to regenerate config.")
 
 
 def cmd_download(args, registry):
@@ -418,12 +418,12 @@ def cmd_validate(args, registry):
                 for r in mismatches:
                     mutator.set_ctx(r["id"], r["actual"])
                     print(f"  + {r['id']}: {_fmt_ctx(r['configured'])} -> {_fmt_ctx(r['actual'])}")
-                print(f"\nUpdated {len(mismatches)} model(s) in models.yaml")
+                print(f"\nUpdated {len(mismatches)} model(s) in registry")
             else:
                 print(f"\nCONTEXT MISMATCHES ({len(mismatches)}):")
                 for r in mismatches:
                     print(f"  ! {r['id']}: configured {_fmt_ctx(r['configured'])}, actual {_fmt_ctx(r['actual'])}  ({r['repo']})")
-                print(f"\nRun with --fix to update models.yaml")
+                print(f"\nRun with --fix to update the registry")
         if failures:
             print(f"\nCONTEXT CHECK FAILED ({len(failures)}):")
             for r in failures:
@@ -562,11 +562,11 @@ def cmd_scan(args, registry):
         except Exception as e:
             print(f"  Failed to add {p['id']}: {e}")
 
-    print(f"Added {added} model(s). Run './manage.py build' to regenerate config.")
+    print(f"Added {added} model(s). Run 'herd build' to regenerate config.")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Manage llama-swap model registry")
+    parser = argparse.ArgumentParser(description="Herd — model registry and lifecycle manager for local GGUF models")
     parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY, help="Path to models directory")
 
     sub = parser.add_subparsers(dest="command", required=True)

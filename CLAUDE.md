@@ -2,7 +2,7 @@
 
 ## Repository Overview
 
-**Herd** is a model registry and lifecycle manager for local GGUF models served via llama-swap. The `models/` directory is the source of truth for all model metadata. `manage.py` is the unified CLI.
+**Herd** is a model registry and lifecycle manager for local GGUF models served via llama-swap. The `models/` directory is the source of truth for all model metadata. `manage.py` is the unified CLI (installed as `herd` via pip).
 
 ## Architecture
 

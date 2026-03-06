@@ -19,9 +19,9 @@ Herd gives you a single source of truth for your local model collection — orga
 # Option 1: pip install (creates the `herd` command)
 pip install -e .
 
-# Option 2: use directly
+# Option 2: use directly without installing
 pip install pyyaml requests
-alias herd='herd'
+alias herd='python3 /path/to/herd/manage.py'
 ```
 
 ## Quick start
@@ -109,11 +109,15 @@ herd add [repo]        # Add a model (interactive if no repo given)
 herd build             # Generate llama-swap config.yaml
 herd status            # Show model status dashboard
 herd list              # List models with filters
+herd info <model>      # Show resolved config and command for a model
 herd download          # Download models from HuggingFace
 herd download --dry-run # Preview download commands
 herd enable <model>    # Enable a disabled model
 herd disable <model>   # Disable a model
 herd validate          # Check registry health
+herd scan              # Find orphaned GGUFs and propose registry entries
+herd cleanup           # Remove orphaned files from disk
+herd monitor           # Live TUI dashboard (requires textual, httpx)
 ```
 
 ### Filtering
